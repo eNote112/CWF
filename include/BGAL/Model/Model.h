@@ -58,31 +58,37 @@ namespace BGAL
 		inline const _Point3& vertex_(const int& id) const
 		{
 			if (id < 0 || id >= _vertices.size())
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			return _vertices[id];
 		}
 		inline const _Point3& normal_(const int& id) const
 		{
 			if (id < 0 || id >= _normals_vertex.size())
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			return _normals_vertex[id];
 		}
 		inline const _Point3& normal_vertex_(const int& id) const
 		{
 			if (id < 0 || id >= _normals_vertex.size())
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			return _normals_vertex[id];
 		}
 		inline const _Point3& normal_face_(const int& id) const
 		{
-			if (id < 0 || id >= _normals_face.size())
-				throw std::runtime_error("Beyond the index!");
-			return _normals_face[id];
+    			if (id < 0 || id >= _normals_face.size())
+        			throw std::runtime_error(
+            				std::string("Invalid face normal index: ")
+            				+ std::to_string(id)
+            				+ ", face normals count: "
+            				+ std::to_string(_normals_face.size())
+        			);
+
+    			return _normals_face[id];
 		}
 		inline const _Model::_MFace& face_(const int& id) const
 		{
 			if (id < 0 || id >= _faces.size())
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			return _faces[id];
 		}
 		_Face_Iterator face_begin() const;
@@ -100,7 +106,7 @@ namespace BGAL
 		{
 			if (fid < 0 || fid >= number_faces_())
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			return 3;
 		}

@@ -68,13 +68,13 @@ namespace BGAL
 	const _Point2 &_Polygon::operator[](const int &in_inx) const
 	{
 		if (in_inx < 0 || in_inx > _points.size() - 1)
-			throw std::runtime_error("Beyond the index!");
+			throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 		return _points[in_inx];
 	}
 	_Point2 &_Polygon::operator[](const int &in_inx)
 	{
 		if (in_inx < 0 || in_inx > _points.size() - 1)
-			throw std::runtime_error("Beyond the index!");
+			throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 		return _points[in_inx];
 	}
 	bool _Polygon::is_in_(const _Point2 &in_p) const

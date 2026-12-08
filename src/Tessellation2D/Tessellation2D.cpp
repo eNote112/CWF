@@ -78,7 +78,7 @@ namespace BGAL
   const _Point2 &_Tessellation2D::vertex_(const int &id) const
   {
     if (id < 0 || id >= _tessellation_vertices.size())
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     return _tessellation_vertices[id];
   }
 

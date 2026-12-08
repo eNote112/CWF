@@ -62,7 +62,7 @@ namespace BGAL
   {
     if (fid < 0 || fid >= number_faces_())
     {
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     }
     return _FE_Iterator(this, fid, 0);
   }
@@ -70,7 +70,7 @@ namespace BGAL
   {
     if (fid < 0 || fid >= number_faces_())
     {
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     }
     return _FF_Iterator(this, fid, 0);
   }
@@ -78,7 +78,7 @@ namespace BGAL
   {
     if (vid < 0 || vid >= number_vertices_())
     {
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     }
     return _VV_Iterator(this, vid, 0);
   }
@@ -86,7 +86,7 @@ namespace BGAL
   {
     if (vid < 0 || vid >= number_vertices_())
     {
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     }
     return _VE_Iterator(this, vid, 0);
   }
@@ -94,7 +94,7 @@ namespace BGAL
   {
     if (vid < 0 || vid >= number_vertices_())
     {
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     }
     return _VF_Iterator(this, vid, 0);
   }

@@ -696,7 +696,7 @@ namespace BGAL
               psym.insert(*tit);
               p12.push_back(*tit - 1);
             }
-            else
+            else if (*tit < 0)
               q = -*tit - 1;
           }
           if (psym.size() != 6)
@@ -709,6 +709,21 @@ namespace BGAL
             double d1 = _weights[p12[0]] - _weights[i] - 0.5 * v1.dot_(_sites[p12[0]] + _sites[i]);
             _Point3 v2 = (_sites[p12[1]] - _sites[i]) * 2;
             double d2 = _weights[p12[1]] - _weights[i] - 0.5 * v2.dot_(_sites[p12[1]] + _sites[i]);
+            
+	    if (q < 0)
+	    {
+    		std::cerr << "RVD debug 0: q = " << q
+             		<< ", p12 size = " << p12.size()
+              		<< ", symbols:";
+
+    		for (const auto& symbol : cliped_faces[it->second][0]._sym)
+        		std::cerr << " " << symbol;
+
+    		std::cerr << std::endl;
+
+    		throw std::runtime_error("RVD debug 0: invalid face reference");
+	    }
+
             _Point3 v0 = _model.normal_face_(q);
             v0.normalized_();
             double d0 = -v0.dot_(_model.vertex_(cliped_faces[it->second][0].p[0]));
@@ -777,17 +792,33 @@ namespace BGAL
           psym.insert(i + 1);
           std::vector<int> p12;
           int q = -1;
-          for (auto tit = cliped_faces[it->second][1]._sym.begin(); tit != cliped_faces[it->second][1]._sym.end();
-               ++tit)
+          for (auto tit = cliped_faces[it->second][1]._sym.begin(); 
+	  	tit != cliped_faces[it->second][1]._sym.end();
+                ++tit)
           {
             if (*tit > 0)
             {
               psym.insert(*tit);
               p12.push_back(*tit - 1);
             }
-            else
+            else if (*tit < 0)
               q = -*tit - 1;
           }
+
+	  if (q < 0 || p12.size() < 2)
+	  {
+    		std::cerr << "RVD debug 1: q = " << q
+                << ", p12 size = " << p12.size()
+              	<< ", symbols:";
+
+    	  for (const auto& symbol : cliped_faces[it->second][1]._sym)
+        	std::cerr << " " << symbol;
+
+    	  std::cerr << std::endl;
+
+    	  throw std::runtime_error("RVD debug 1: invalid face or point references");
+	  }
+
           if (psym.size() != 6)
           {
             throw std::runtime_error("psym.size() != 6");
@@ -798,6 +829,11 @@ namespace BGAL
             double d1 = _weights[p12[0]] - _weights[i] - 0.5 * v1.dot_(_sites[p12[0]] + _sites[i]);
             _Point3 v2 = (_sites[p12[1]] - _sites[i]) * 2;
             double d2 = _weights[p12[1]] - _weights[i] - 0.5 * v2.dot_(_sites[p12[1]] + _sites[i]);
+	    if (q < 0)
+    		throw std::runtime_error(
+        		std::string("RVD: missing face reference at line ")
+        		+ std::to_string(__LINE__)
+    		);
             _Point3 v0 = _model.normal_face_(q);
             v0.normalized_();
             double d0 = -v0.dot_(_model.vertex_(cliped_faces[it->second][1].p[0]));
@@ -901,9 +937,24 @@ namespace BGAL
                 psym.insert(*tit);
                 p12.push_back(*tit - 1);
               }
-              else
+              else if (*tit < 0)
                 q = -*tit - 1;
             }
+
+            if (q < 0 || p12.size() < 2)
+            {
+                std::cerr << "RVD debug: q = " << q
+                          << ", p12 size = " << p12.size()
+                          << ", symbols:";
+
+                for (const auto& symbol : cliped_faces[it->second][j]._sym)
+                    std::cerr << " " << symbol;
+
+                std::cerr << std::endl;
+            
+                throw std::runtime_error("RVD debug: invalid face or point references");
+            }
+
             if (psym.size() != 6)
             {
               throw std::runtime_error("psym.size() != 6");
@@ -914,6 +965,11 @@ namespace BGAL
               double d1 = _weights[p12[0]] - _weights[i] - 0.5 * v1.dot_(_sites[p12[0]] + _sites[i]);
               _Point3 v2 = (_sites[p12[1]] - _sites[i]) * 2;
               double d2 = _weights[p12[1]] - _weights[i] - 0.5 * v2.dot_(_sites[p12[1]] + _sites[i]);
+	      if (q < 0)
+    		throw std::runtime_error(
+        		std::string("RVD: missing face reference at line ")
+        		+ std::to_string(__LINE__)
+    		);
               _Point3 v0 = _model.normal_face_(q);
               v0.normalized_();
               double d0 = -v0.dot_(_model.vertex_(cliped_faces[it->second][j].p[0]));

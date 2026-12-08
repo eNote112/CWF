@@ -158,7 +158,7 @@ namespace BGAL
     _Point3 vertex_(const int &id) const
     {
       if (id < 0 || id >= _vertices.size())
-        throw std::runtime_error("Beyond the index!");
+        throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
       return _vertices[id];
     }
     const std::vector<std::vector<std::tuple<int, int, int>>> &get_cells_() const

@@ -146,22 +146,22 @@ namespace BGAL
 	}
 	_CVT3D::_CVT3D(const _ManifoldModel& model, std::function<double(_Point3& p)>& rho, _LBFGS::_Parameter para) : _model(model), _RVD(model), _RVD2(model), _rho(rho), _para(para)
 	{
-
+		
 	}
-	void OutputMesh(std::vector<_Point3>& sites, _Restricted_Tessellation3D RVD, int num, std::string outpath, std::string modelname, int step)
+	void OutputMesh(std::vector<_Point3>& sites, _Restricted_Tessellation3D RVD, int num, string modelname, int step)
 	{
+		string outpath = "../../data/LBFGSOUT/";
 		const std::vector<std::vector<std::tuple<int, int, int>>>& cells = RVD.get_cells_();
-		std::string filepath = outpath + "Ours_" + std::to_string(num) + "_" + modelname + "_RVD.obj";
+		string filepath = outpath + "Ours_" + to_string(num) + "_" + modelname + "_RVD.obj";
 		if (step == 2)
 		{
-			filepath = outpath + "Ours_" + std::to_string(num) + "_" + modelname + "_RVD.obj";
+			filepath = outpath + "Ours_" + to_string(num) + "_" + modelname + "_RVD.obj";
 		}
 
 		if (step > 2)
 		{
-			filepath = outpath + "Ours_" + std::to_string(num) + "_" + modelname + "_Iter" + std::to_string(step - 3) + "_RVD.obj";
+			filepath = outpath + "Ours_" + to_string(num) + "_" + modelname + "_Iter" + to_string(step - 3) + "_RVD.obj";
 		}
-		std::cout << "filepath = " << filepath << std::endl;
 		std::ofstream out(filepath);
 		out << "g 3D_Object\nmtllib BKLineColorBar.mtl\nusemtl BKLineColorBar" << std::endl;
 		for (int i = 0; i < RVD.number_vertices_(); ++i)
@@ -208,15 +208,15 @@ namespace BGAL
 		out.close();
 
 
-		filepath = outpath + "Ours_" + std::to_string(num) + "_" + modelname + "_Points.xyz";
+		filepath = outpath + "Ours_" + to_string(num) + "_" + modelname + "_Points.xyz";
 		if (step == 2)
 		{
-			filepath = outpath + "Ours_" + std::to_string(num) + "_" + modelname + "_Points.xyz";
+			filepath = outpath + "Ours_" + to_string(num) + "_" + modelname + "_Points.xyz";
 		}
 
 		if (step > 2)
 		{
-			filepath = outpath + "Ours_" + std::to_string(num) + "_" + modelname + "_Iter" + std::to_string(step - 3) + "_Points.xyz";
+			filepath = outpath + "Ours_" + to_string(num) + "_" + modelname + "_Iter" + to_string(step - 3) + "_Points.xyz";
 		}
 
 		std::ofstream outP(filepath);
@@ -234,26 +234,26 @@ namespace BGAL
 
 		if (step >= 2)
 		{
-			std::string filepath = outpath + "\\Ours_" + std::to_string(num) + "_" + modelname + "_Remesh.obj";
+			string filepath = outpath + "\\Ours_" + to_string(num) + "_" + modelname + "_Remesh.obj";
 
 
-			std::string	filepath1 = outpath + "Ours_" + std::to_string(num) + "_" + modelname + "Iter" + std::to_string(step - 3) + "_Remesh.obj";
+			string	filepath1 = outpath + "Ours_" + to_string(num) + "_" + modelname + "Iter" + to_string(step - 3) + "_Remesh.obj";
 			std::ofstream outRDT(filepath);
 			std::ofstream outRDT1(filepath1);
 
 			auto Vs = sites;
 			auto Edges = RVD.get_edges_();
-			std::set<std::pair<int, int>> RDT_Edges;
-			std::vector<std::set<int>> neibors;
+			set<pair<int, int>> RDT_Edges;
+			vector<set<int>> neibors;
 			neibors.resize(Vs.size());
 			for (int i = 0; i < Edges.size(); i++)
 			{
 				for (auto ee : Edges[i])
 				{
-					RDT_Edges.insert(std::make_pair(std::min(i, ee.first), std::max(i, ee.first)));
+					RDT_Edges.insert(make_pair(min(i, ee.first), max(i, ee.first)));
 					neibors[i].insert(ee.first);
 					neibors[ee.first].insert(i);
-					//std::cout << ee.first << std::endl;
+					//cout << ee.first << endl;
 
 				}
 			}
@@ -261,36 +261,36 @@ namespace BGAL
 			for (auto v : Vs)
 			{
 				if (step >= 2)
-					outRDT << "v " << v << std::endl;
-				outRDT1 << "v " << v << std::endl;
+					outRDT << "v " << v << endl;
+				outRDT1 << "v " << v << endl;
 			}
 
-			std::set<MyFace> rdtFaces;
+			set<MyFace> rdtFaces;
 
 			for (auto e : RDT_Edges)
 			{
 				for (int pid : neibors[e.first])
 				{
-					if (RDT_Edges.find(std::make_pair(std::min(pid, e.first), std::max(pid, e.first))) != RDT_Edges.end())
+					if (RDT_Edges.find(make_pair(min(pid, e.first), max(pid, e.first))) != RDT_Edges.end())
 					{
-						if (RDT_Edges.find(std::make_pair(std::min(pid, e.second), std::max(pid, e.second))) != RDT_Edges.end())
+						if (RDT_Edges.find(make_pair(min(pid, e.second), max(pid, e.second))) != RDT_Edges.end())
 						{
 							int f1 = pid, f2 = e.first, f3 = e.second;
 
 							int mid;
-							if (f1 != std::max(f1, std::max(f2, f3)) && f1 != std::min(f1, min(f2, f3)))
+							if (f1 != max(f1, max(f2, f3)) && f1 != min(f1, min(f2, f3)))
 							{
 								mid = f1;
 							}
-							if (f2 != std::max(f1, std::max(f2, f3)) && f2 != std::min(f1, std::min(f2, f3)))
+							if (f2 != max(f1, max(f2, f3)) && f2 != min(f1, min(f2, f3)))
 							{
 								mid = f2;
 							}
-							if (f3 != std::max(f1, max(f2, f3)) && f3 != std::min(f1, min(f2, f3)))
+							if (f3 != max(f1, max(f2, f3)) && f3 != min(f1, min(f2, f3)))
 							{
 								mid = f3;
 							}
-							rdtFaces.insert(MyFace(std::max(f1, std::max(f2, f3)), mid, std::min(f1, std::min(f2, f3))));
+							rdtFaces.insert(MyFace(max(f1, max(f2, f3)), mid, min(f1, min(f2, f3))));
 						}
 					}
 				}
@@ -298,13 +298,16 @@ namespace BGAL
 			for (auto f : rdtFaces)
 			{
 				if (step >= 2)
-					outRDT << "f " << f.p.x() + 1 << " " << f.p.y() + 1 << " " << f.p.z() + 1 << std::endl;
-				outRDT1 << "f " << f.p.x() + 1 << " " << f.p.y() + 1 << " " << f.p.z() + 1 << std::endl;
+					outRDT << "f " << f.p.x() + 1 << " " << f.p.y() + 1 << " " << f.p.z() + 1 << endl;
+				outRDT1 << "f " << f.p.x() + 1 << " " << f.p.y() + 1 << " " << f.p.z() + 1 << endl;
 			}
-
+			cout << "MESH: save=" << step - 3
+     				<< " points=" << Vs.size()
+     				<< " faces=" << rdtFaces.size()
+     				<< endl;
 			outRDT.close();
 			outRDT1.close();
-
+			
 		}
 
 
@@ -312,30 +315,29 @@ namespace BGAL
 	}
 
 
-	void _CVT3D::calculate_(int num_sites, char* modelNamee, char* pointsName)
-	{
+	void _CVT3D::calculate_(int num_sites, char* modelNamee)
+	{		
 
 		double allTime = 0, RVDtime = 0;
 		clock_t start, end;
 		clock_t startRVD, endRVD;
 
-		std::string filepath = "../../data/";
+		string filepath = "../../data/";
 		double PI = 3.14159265358;
-		std::string modelname = modelNamee;
+		string modelname = modelNamee;
 		Polyhedron polyhedron;
 		std::ifstream input("Temp.off");
 		input >> polyhedron;
 		Tree tree(faces(polyhedron).first, faces(polyhedron).second, polyhedron);
 
-
-
-		//if anisotropic
-		/*
 		Eigen::MatrixXd V;
 		Eigen::MatrixXi F;
 		igl::readOFF("Temp.off", V, F);
 		Eigen::VectorXd K;
 
+
+		//if anisotropic
+		/*
 		Eigen::MatrixXd HN;
 		Eigen::SparseMatrix<double> L, M, Minv;
 		igl::cotmatrix(V, F, L);
@@ -367,38 +369,28 @@ namespace BGAL
 			PV2(i) = sqrt((PV2(i) * PV2(i) ) / bata);
 		}
 		*/
-
+	
 
 		double Movement = 0.01;
-		std::string inPointsName;
-		if(pointsName == nullptr){
-			inPointsName = std::string("..\\..\\data\\n") + std::to_string(num_sites)+"_" + modelname + "_inputPoints.xyz";
-		}else{
-			inPointsName = pointsName;
-		}
-		std::ifstream inPoints(inPointsName.c_str());
-
-		std::vector<Eigen::Vector3d> Pts,Nors;
-
-		int count = 0;
+		ifstream inPoints("..\\..\\data\\n" + to_string(num_sites)+"_" + modelname + "_inputPoints.xyz");
+		
+		vector<Eigen::Vector3d> Pts,Nors;
+		char cccc;
 		double x, y, z, nx, ny, nz; // if xyz file has normal
 		while (inPoints >>x >> y >> z >>nx>>ny>>nz)
 		{
 			Pts.push_back(Eigen::Vector3d(x, y, z));
 			Nors.push_back(Eigen::Vector3d(nx,ny,nz)); // Nors here is useless, if do not have normal, just set it to (1,0,0)
-			++count;
 		}
 		inPoints.close();
-		std::cout<<"Pts.size(): "<<Pts.size()<< std::endl;
+		cout<<"Pts.size(): "<<Pts.size()<<endl;
 
-         if(pointsName != nullptr){
-			num_sites = count;
-		 }
+
 		// begin step 1.
 		int num = Pts.size();
 
-		std::vector<Eigen::Vector3d> Pts3;
-		std::cout<< "\nBegin CWF.\n" << std::endl;
+		vector<Eigen::Vector3d> Pts3;
+		cout<< "\nBegin CWF.\n" << endl;
 
 
 		int Fnum = 4;
@@ -410,7 +402,7 @@ namespace BGAL
 			{
 				eplison = eplison * decay;
 				double lossCVT = 0, lossQE = 0, loss = 0;
-
+				
 				startRVD = clock();
 				for (int i = 0; i < num; ++i)
 				{
@@ -435,7 +427,7 @@ namespace BGAL
 				Fnum++;
 				if (Fnum % 1 == 0)
 				{
-					OutputMesh(_sites, _RVD, num_sites, outpath, modelname, Fnum); //output process
+					OutputMesh(_sites, _RVD, num_sites, modelname, Fnum); //output process
 				}
 				endRVD = clock();
 				RVDtime += (double)(endRVD - startRVD) / CLOCKS_PER_SEC;
@@ -445,20 +437,33 @@ namespace BGAL
 				const std::vector<std::map<int, std::vector<std::pair<int, int>>>>& edges = _RVD.get_edges_();
 				double energy = 0.0;
 				g.setZero();
-				std::vector<Eigen::Vector3d> gi;
+				vector<Eigen::Vector3d> gi;
 				gi.resize(num);
 				for (int i = 0; i < num; ++i)
 				{
 					gi[i] = Eigen::Vector3d(0, 0, 0);
 				}
-
-				omp_set_num_threads(30);  // change to your CPU core numbers
-#pragma omp parallel for
+				int bad_integrals = 0;
+				omp_set_num_threads(16);  // change to your CPU core numbers
+				#pragma omp parallel for reduction(+:lossCVT, loss, bad_integrals) 
 				for (int i = 0; i < num; ++i)
 				{
 
 					for (int j = 0; j < cells[i].size(); ++j)
 					{
+						
+						const auto& cell = cells[i][j];
+
+						BGAL::_Point3 a = _RVD.vertex_(std::get<0>(cell));
+						BGAL::_Point3 b = _RVD.vertex_(std::get<1>(cell));
+						BGAL::_Point3 c = _RVD.vertex_(std::get<2>(cell));
+
+						double double_area = (b - a).cross_(c - a).length_();
+
+						if (double_area == 0.0)
+						{
+						    continue;
+						}
 
 
 						Eigen::VectorXd inte = BGAL::_Integral::integral_triangle3D(
@@ -468,12 +473,12 @@ namespace BGAL
 
 								BGAL::_Point3  NorTriM = (_RVD.vertex_(std::get<1>(cells[i][j])) - _RVD.vertex_(std::get<0>(cells[i][j]))).cross_(_RVD.vertex_(std::get<2>(cells[i][j])) - _RVD.vertex_(std::get<0>(cells[i][j])));
 								NorTriM.normalized_();
-
-
+								
+							
 								BGAL::_Point3 Nori(Nors[i].x(), Nors[i].y(), Nors[i].z());
-
+							
 								r(0) = (eplison * _rho(p) * ((_sites[i] - p).sqlength_())); //CVT
-
+								
 								r(1) = lambda*(NorTriM.dot_(p - _sites[i]))* (NorTriM.dot_(p - _sites[i])) + eplison* ((p - _sites[i]).sqlength_()); // qe+CVT
 
 								r(2) = lambda* -2 * NorTriM.x() * (NorTriM.dot_(p - _sites[i])) + eplison * -2 * (p - _sites[i]).x();  	 //g
@@ -482,10 +487,17 @@ namespace BGAL
 
 
 								return r;
-
+							
 							}, _RVD.vertex_(std::get<0>(cells[i][j])), _RVD.vertex_(std::get<1>(cells[i][j])), _RVD.vertex_(std::get<2>(cells[i][j]))
 								);
 						//energy += alpha * inte(1);
+
+						if (!inte.allFinite())
+						{
+    							bad_integrals++;
+    							continue;
+						}
+
 						lossCVT += alpha * inte(0);
 						loss += alpha * inte(1);
 						gi[i].x()+= alpha * inte(2);
@@ -493,12 +505,12 @@ namespace BGAL
 						gi[i].z()+= alpha * inte(4);
 					}
 
-
+					
 					// if use exact gradient, then use this
-
+					
 					//for (auto e : edges[i])
 					//{
-					//
+					//	
 					//	auto p = (0.5 * (_sites[e.first] + _sites[i]));
 					//	auto nx = BGAL::_Point3((0.5 * (Nors[e.first] + Nors[i])).x(), (0.5 * (Nors[e.first] + Nors[i])).y(), (0.5 * (Nors[e.first] + Nors[i])).z());
 					//	auto addgi = (0.5 * (_sites[e.first] - _sites[i]) / (_sites[e.first] - _sites[i]).length_()) *(  pow((p - _sites[i]).dot_(nx),2) - pow((p - _sites[e.first]).dot_(nx), 2)) * (_sites[e.first] - _sites[i]).length_();
@@ -509,6 +521,15 @@ namespace BGAL
 
 				}
 
+
+
+				if (bad_integrals > 0)
+				{
+    					throw std::runtime_error(
+        					std::string("Non-finite triangle integrals: ")
+        					+ std::to_string(bad_integrals)
+    					);
+				}
 				for (int i = 0; i < num; i++)
 				{
 					gi[i] = gi[i] - Nors[i] * (gi[i].dot(Nors[i]) / Nors[i].dot(Nors[i]));
@@ -517,20 +538,21 @@ namespace BGAL
 					g(i * 3 + 2) += gi[i].z();
 				}
 				energy += loss;
-
-				std::cout << std::setprecision(7) << "energy: " << energy << " LossCVT: " << lossCVT/eplison << " LossQE: " << loss - lossCVT << " Lambda_CVT: " << eplison << std::endl;
+				
+				cout << setprecision(7) << "energy: " << energy << " LossCVT: " << lossCVT/eplison << " LossQE: " << loss - lossCVT << " Lambda_CVT: " << eplison << endl;
 
 				return energy;
 			};
 
 
-			std::vector<Eigen::Vector3d> Pts2;
+		vector<Eigen::Vector3d> Pts2;
 
 		Pts2 = Pts;
 		num = Pts2.size();
-		std::cout << Pts2.size()<<"  "<<num << std::endl;
+		cout << Pts2.size()<<"  "<<num << endl;
 		_sites.resize(num);
 		_para.max_linearsearch = 20;
+		_para.max_iteration = 50;
 		BGAL::_LBFGS lbfgs2(_para);
 		Eigen::VectorXd iterX2(num * 3);
 		for (int i = 0; i < num; ++i)
@@ -540,12 +562,14 @@ namespace BGAL
 			iterX2(i * 3 + 2) = Pts2[i].z();
 			_sites[i] = BGAL::_Point3(Pts2[i](0), Pts2[i](1), Pts2[i](2));
 		}
+		cout << "STEP: initial RVD started" << endl;
 		_RVD.calculate_(_sites);
+		cout << "STEP: initial RVD completed" << endl;
 		start = clock();
 		lbfgs2.minimize(fgm2, iterX2);
 		end = clock();
 		allTime += (double)(end - start) / CLOCKS_PER_SEC;
-		std::cout<<"allTime: "<<allTime<<" RVDtime: "<<RVDtime<< " L-BFGS time: "<< allTime - RVDtime << std::endl;
+		cout<<"allTime: "<<allTime<<" RVDtime: "<<RVDtime<< " L-BFGS time: "<< allTime - RVDtime << endl;
 		for (int i = 0; i < num; ++i)
 		{
 			//Point_T query(x0[i * 3], x0[i * 3+1], x0[i * 3+2]);
@@ -569,7 +593,7 @@ namespace BGAL
 		}
 		_RVD.calculate_(_sites);
 
-		OutputMesh(_sites, _RVD, num_sites, outpath, modelname, 2);
+		OutputMesh(_sites, _RVD, num_sites, modelname, 2);
 
 
 	}

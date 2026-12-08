@@ -81,7 +81,7 @@ namespace BGAL
   {
     if (fid < 0 || fid >= number_faces_())
     {
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     }
     return _FV_Iterator(this, fid, 0);
   }

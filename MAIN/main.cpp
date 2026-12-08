@@ -29,13 +29,13 @@ void CWF3DTest()
 	//               File = mobius1  block  block_smooth  bunny	 
 
 
-	int Nums = 600;
-	std::string file = "mobius1";
-	std::cout << "Now file: " << file << std::endl;
+	int Nums = 1556011;
+	string file = "my_model_poisson50";
+	cout << "Now file: " << file << endl;
 	
-	std::cout << Nums << "   " << file << "   \n";
-	std::string filepath = "../../data/";
-	std::string modelname = file;
+	cout << Nums << "   " << file << "   \n";
+	string filepath = "../../data/";
+	string modelname = file;
 
 	// .obj to .off
 	Eigen::MatrixXd V;
@@ -45,7 +45,9 @@ void CWF3DTest()
 	igl::writeOFF("Temp.off", V, F);
 	igl::writeOBJ("Temp.obj", V, F);
 
+	cout << "STEP: creating model" << endl;
 	BGAL::_ManifoldModel model("Temp.obj");
+	cout << "STEP: model created" << endl;
 
 	std::function<double(BGAL::_Point3& p)> rho = [](BGAL::_Point3& p)
 		{
@@ -55,9 +57,9 @@ void CWF3DTest()
 	BGAL::_LBFGS::_Parameter para;
 	para.is_show = true;
 	para.epsilon = 1e-30;
-	para.max_iteration = 50;
 	BGAL::_CVT3D cvt(model, rho, para);
 	int num = Nums;
+	cout << "STEP: starting calculation" << endl;
 	cvt.calculate_(num, (char*)modelname.c_str());
 	
 	
@@ -80,6 +82,14 @@ int alltest()
 
 int main()
 {
-	alltest();
-	return 0;
+    try
+    {
+        alltest();
+        return 0;
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << "CWF error: " << e.what() << std::endl;
+        return 1;
+    }
 }

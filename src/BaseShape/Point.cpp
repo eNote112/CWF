@@ -56,7 +56,7 @@ namespace BGAL
   double _Point2::operator[](const int &in_inx) const
   {
     if (in_inx > 1 || in_inx < 0)
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     return _value[in_inx];
   }
   const _Point2 &_Point2::operator=(const _Point2 &in_p)
@@ -254,13 +254,13 @@ namespace BGAL
   double _Point3::operator[](const int in_inx) const
   {
     if (in_inx > 2 || in_inx < 0)
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     return _value[in_inx];
   }
   double &_Point3::operator[](const int in_inx)
   {
     if (in_inx > 2 || in_inx < 0)
-      throw std::runtime_error("Beyond the index!");
+      throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
     return _value[in_inx];
   }
   _Point3 _Point3::rotate_(const Eigen::Matrix3d &RM) const

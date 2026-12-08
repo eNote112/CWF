@@ -43,7 +43,7 @@ namespace BGAL {
 		inline _MMEdge edge_(const int& id) const 
 		{
 			if (id < 0 || id >= _edges.size())
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			return _edges[id];
 		}
 		_Edge_Iterator edge_begin() const;
@@ -56,7 +56,7 @@ namespace BGAL {
 		{
 			if (fid < 0 || fid >= number_faces_()) 
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			return 3;
 		}
@@ -65,7 +65,7 @@ namespace BGAL {
 		{
 			if (fid < 0 || fid >= number_faces_()) 
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			return 3;
 		}
@@ -74,7 +74,7 @@ namespace BGAL {
 		{
 			if (vid < 0 || vid >= number_vertices_()) 
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			if (_degree_of_vertices[vid] == 0) 
 			{
@@ -94,7 +94,7 @@ namespace BGAL {
 		{
 			if (vid < 0 || vid >= number_vertices_()) 
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			if (_degree_of_vertices[vid] == 0) 
 			{
@@ -114,7 +114,7 @@ namespace BGAL {
 		{
 			if (vid < 0 || vid >= number_vertices_()) 
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			return _degree_of_vertices[vid];
 		}
@@ -122,7 +122,7 @@ namespace BGAL {
 		{
 			if (vid < 0 || vid >= number_vertices_()) 
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			return _degree_of_vertices[vid];
 		}
@@ -130,7 +130,7 @@ namespace BGAL {
 		{
 			if (vid < 0 || vid >= number_vertices_())
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			if (_neight_edge_of_vertices[vid] != -1 && _edges[_edges[_neight_edge_of_vertices[vid]]._id_reverse_edge]._id_face == -1)
 				return true;
@@ -141,7 +141,7 @@ namespace BGAL {
 		{
 			if (eid < 0 || eid >= number_edges_())
 			{
-				throw std::runtime_error("Beyond the index!");
+				throw std::runtime_error(std::string("Beyond the index! ") + __FILE__ + ":" + std::to_string(__LINE__));
 			}
 			if (_edges[eid]._id_face == -1)
 				return true;
